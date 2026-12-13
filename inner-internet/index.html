@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>inner internet</title>
+<meta name="description" content="inner internet: a quiet space about presence, kindness and living with less dependency on smartphones. small practices to try alone or together.">
+<style>
+:root{
+  --ink:#e9e4d8;
+  --dim:#9d978a;
+  --bg:#0d0f0d;
+  --moss:#7f9a7c;
+  --glow:#b58cc9;
+  --line:rgba(233,228,216,.14);
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:18px;
+  line-height:1.7;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";
+  position:fixed;inset:0;
+  background:
+    radial-gradient(60% 45% at 18% 12%, rgba(127,154,124,.20), transparent 70%),
+    radial-gradient(55% 50% at 88% 40%, rgba(181,140,201,.14), transparent 70%),
+    radial-gradient(70% 60% at 40% 100%, rgba(127,154,124,.10), transparent 70%);
+  pointer-events:none;z-index:0;
+}
+body::after{
+  content:"";
+  position:fixed;inset:-50%;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.5'/></svg>");
+  opacity:.07;pointer-events:none;z-index:1;
+}
+main{position:relative;z-index:2;max-width:680px;margin:0 auto;padding:0 24px}
+section{padding:96px 0;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:none}
+.kicker{
+  font-family:"Courier New",monospace;
+  font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--moss);margin-bottom:22px;
+}
+h1{
+  font-weight:normal;
+  font-size:clamp(54px,11vw,104px);
+  line-height:.95;
+  letter-spacing:-.02em;
+  margin-bottom:28px;
+}
+h1 em{color:var(--glow);font-style:italic}
+h2{font-weight:normal;font-size:clamp(28px,5vw,40px);line-height:1.15;margin-bottom:22px}
+p{margin-bottom:18px;color:var(--ink)}
+p.soft{color:var(--dim)}
+.lead{font-size:clamp(21px,3vw,25px);line-height:1.5}
+.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;padding:64px 0}
+.hero .sub{color:var(--dim);font-size:19px;max-width:520px}
+.scroll{margin-top:52px;font-family:"Courier New",monospace;font-size:12px;color:var(--dim);letter-spacing:.14em}
+.cards{display:grid;gap:16px;grid-template-columns:1fr;margin-top:28px}
+@media (min-width:600px){.cards{grid-template-columns:1fr 1fr}}
+.card{
+  padding:24px;border:1px solid var(--line);border-radius:4px;
+  background:rgba(233,228,216,.02);
+}
+.card h3{font-weight:normal;font-size:21px;margin-bottom:10px;color:var(--ink)}
+.card p{font-size:16px;color:var(--dim);margin-bottom:0}
+.timer{
+  margin-top:30px;padding:30px 28px;text-align:center;
+  border:1px solid var(--line);border-radius:4px;
+}
+.clock{
+  font-family:"Courier New",monospace;
+  font-size:clamp(48px,10vw,76px);
+  letter-spacing:.04em;color:var(--ink);
+  margin:10px 0 22px;
+}
+.clock.running{color:var(--moss)}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+button{
+  font-family:"Courier New",monospace;font-size:14px;letter-spacing:.06em;
+  color:var(--bg);background:var(--ink);
+  border:none;border-radius:2px;padding:12px 22px;cursor:pointer;
+}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
+.note{margin-top:18px;font-size:16px;color:var(--dim);min-height:1.6em}
+.close{text-align:left}
+.sign{font-family:"Courier New",monospace;font-size:12px;color:var(--dim);letter-spacing:.12em;margin-top:56px}
+footer{position:relative;z-index:2;max-width:680px;margin:0 auto;padding:40px 24px 64px;font-family:"Courier New",monospace;font-size:12px;color:var(--dim);letter-spacing:.1em}
+footer a{color:var(--dim)}
+</style>
+</head>
+<body>
+<main>
+
+<section class="hero" aria-label="intro">
+  <div class="kicker">a space for presence</div>
+  <h1>inner<br><em>internet</em></h1>
+  <p class="sub">we are connected in another way than our phones are. this is a place to remember that, and to practice it together.</p>
+  <div class="scroll">scroll ↓</div>
+</section>
+
+<section>
+  <div class="kicker">what i see</div>
+  <h2>so connected, and so far apart</h2>
+  <p class="lead">observing the world right now, i see how much of us lives inside a screen.</p>
+  <p>it feels like we are so connected and disconnected at the same time. we can reach almost anyone, and still many of us feel alone at the table, on the bus, in the room where we are supposed to be together.</p>
+  <p>i still believe what i believed as a child and as a teenager, and at some level in my soul i still believe it now: we are humans, and we are connected in a way that our technologies do not hold for us.</p>
+</section>
+
+<section>
+  <div class="kicker">why this is personal</div>
+  <h2>the pain i know</h2>
+  <p>for me, the difficulty is this. i am neurodivergent, and connecting with people does not come easily. there is often a challenge in it, a kind of effort that other people may not see.</p>
+  <p>i do it anyway. it matters to me, and i think many people carry some version of this. we do not have to meet that feeling alone.</p>
+</section>
+
+<section>
+  <div class="kicker">the idea</div>
+  <h2>a shared understanding</h2>
+  <p class="lead">i believe that if we build a common understanding of how to live with less dependency on our smartphones, we can live better lives.</p>
+  <p>this is about being more conscious: about being present, and about being kind. it can start small, with one room, one cup of tea, one hour where the phone waits somewhere else.</p>
+  <p class="soft">this is a shared practice. we try it together, notice what helps, and share what we find.</p>
+</section>
+
+<section>
+  <div class="kicker">the dissonance</div>
+  <h2>i love technology</h2>
+  <p>i love what a single device can make possible: a song sent across the world, a tool that lets me build a whole world alone in my room, a way to find people who think like me.</p>
+  <p>i also understand what living with a smartphone costs. every notification is a small pull on attention. after a while, reaching for the phone becomes a reflex, and the freedom to simply be somewhere goes quiet.</p>
+  <div class="cards">
+    <div class="card">
+      <h3>what technology can do</h3>
+      <p>carry a whole library in your pocket. make music with people you will never meet. build and share tools that help others live better.</p>
+    </div>
+    <div class="card">
+      <h3>what life can do</h3>
+      <p>sit with a cup of tea and let time be slow. notice the person in front of you. walk somewhere without a map. make something with your hands.</p>
+    </div>
+  </div>
+  <p class="soft" style="margin-top:28px">the aim is to choose: to use the tool when it serves us, and to put it down when life is calling.</p>
+</section>
+
+<section>
+  <div class="kicker">practices</div>
+  <h2>small rituals to begin with</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>tea, without a screen</h3>
+      <p>put the phone in another room. make one pot of tea and sit with it for as long as it lasts. notice the temperature, the smell, the first sip.</p>
+    </div>
+    <div class="card">
+      <h3>a walk, listening</h3>
+      <p>walk one short route with the phone in a pocket. let the street sounds be the only thing that tells you where you are.</p>
+    </div>
+    <div class="card">
+      <h3>a kind word, in person</h3>
+      <p>say one honest, kind thing to someone face to face today. keep it simple. the connection is in the being there.</p>
+    </div>
+    <div class="card">
+      <h3>a circle</h3>
+      <p>gather a few people for an hour of shared quiet or shared tea. each person says one sentence about how they are, and then nobody has to fill the silence.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="kicker">try it now</div>
+  <h2>ten minutes away from the screen</h2>
+  <p>set the timer, turn the phone face down, and sit or stand still. you do not have to do anything else.</p>
+  <div class="timer">
+    <div class="clock" id="clock" aria-live="polite">10:00</div>
+    <div class="btns">
+      <button id="start" type="button">begin</button>
+      <button id="reset" type="button" class="ghost">reset</button>
+    </div>
+    <div class="note" id="note">when the time is over, look up. notice how you feel.</div>
+  </div>
+</section>
+
+<section class="close">
+  <div class="kicker">an invitation</div>
+  <h2>come and practice with us</h2>
+  <p>inner internet is a concept in progress. it grows with the people who try these practices and tell us what they found.</p>
+  <p class="soft">back to <a href="../" style="color:var(--glow)">inner inter</a>.</p>
+  <div class="sign">— anna · helleroid</div>
+</section>
+
+</main>
+
+<footer>inner internet · a concept in progress</footer>
+
+<script>
+(function(){
+  var TOTAL = 600;
+  var left = TOTAL;
+  var timer = null;
+  var clock = document.getElementById('clock');
+  var note = document.getElementById('note');
+  var startBtn = document.getElementById('start');
+  var resetBtn = document.getElementById('reset');
+
+  function fmt(s){
+    var m = Math.floor(s / 60);
+    var r = s % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+  }
+  function paint(){ clock.textContent = fmt(left); }
+  function stop(){
+    if (timer) { clearInterval(timer); timer = null; }
+    clock.classList.remove('running');
+    startBtn.textContent = 'begin';
+  }
+  startBtn.addEventListener('click', function(){
+    if (timer) { stop(); note.textContent = 'paused. the time is still yours.'; return; }
+    if (left === 0) { left = TOTAL; paint(); }
+    clock.classList.add('running');
+    startBtn.textContent = 'pause';
+    note.textContent = 'stay with what is here.';
+    timer = setInterval(function(){
+      left -= 1;
+      paint();
+      if (left <= 0) {
+        stop();
+        left = 0;
+        note.textContent = 'when the time is over, look up. notice how you feel.';
+      }
+    }, 1000);
+  });
+  resetBtn.addEventListener('click', function(){
+    stop();
+    left = TOTAL;
+    paint();
+    note.textContent = 'when the time is over, look up. notice how you feel.';
+  });
+  paint();
+})();
+</script>
+</body>
+</html>
