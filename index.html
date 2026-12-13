@@ -1,63 +1,286 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>inner inter — portal</title>
-<link rel="stylesheet" href="css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>inner internet</title>
+<meta name="description" content="inner internet: a quiet space about presence, kindness and living with less dependency on smartphones. small practices to try alone or together.">
+<style>
+:root{
+  --lime:#c9f25a;
+  --lime-d:#9cc23a;
+  --lcd:#7dff6b;
+  --lcd-dim:#2f6b2a;
+  --ink:#1b1d14;
+  --panel:#c9ccc2;
+  --panel-d:#8c8f86;
+  --sel:#2d4fb0;
+  --bg1:#e7a25a;
+  --bg2:#f4d9a2;
+  --bg3:#b56a33;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  min-height:100vh;
+  font-family:"Courier New",Courier,monospace;
+  font-size:15px;
+  line-height:1.6;
+  color:var(--ink);
+  background:
+    repeating-radial-gradient(circle at 50% 42%, rgba(255,255,255,.22) 0 2px, transparent 2px 22px),
+    radial-gradient(circle at 50% 42%, var(--bg2) 0%, var(--bg1) 45%, var(--bg3) 100%);
+  padding:40px 16px 64px;
+}
+.stack{max-width:560px;margin:0 auto;display:grid;gap:22px}
+
+/* window frame, winamp-style */
+.win{
+  background:var(--panel);
+  border:2px solid;
+  border-color:#f3f5ea #5b5e55 #5b5e55 #f3f5ea;
+  box-shadow:0 14px 40px rgba(60,30,0,.35);
+}
+.titlebar{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  background:linear-gradient(var(--lime),var(--lime-d));
+  border-bottom:1px solid #5b6a1e;
+  padding:4px 8px;
+  font-weight:bold;letter-spacing:.14em;text-transform:uppercase;
+  font-size:12px;color:var(--ink);
+}
+.titlebar .btns{display:flex;gap:4px}
+.titlebar .btns span{
+  display:inline-block;width:14px;height:12px;line-height:9px;text-align:center;
+  background:var(--panel);border:1px solid #5b5e55;font-size:10px;
+}
+.menubar{
+  background:var(--lime);
+  border-bottom:1px solid #6f8428;
+  display:flex;gap:14px;padding:3px 10px;font-size:13px;
+}
+.menubar span{text-decoration:underline}
+.body{padding:18px 18px 20px}
+
+/* LCD display */
+.lcd{
+  background:#0c120a;
+  border:2px solid #3a3f33;
+  color:var(--lcd);
+  padding:14px 16px;
+  text-shadow:0 0 6px rgba(125,255,107,.55);
+  font-family:"Courier New",Courier,monospace;
+}
+.lcd .big{font-size:clamp(40px,9vw,64px);font-weight:bold;letter-spacing:.06em;line-height:1}
+.lcd .small{font-size:13px;opacity:.85;margin-top:8px;text-transform:uppercase;letter-spacing:.1em}
+.ticker{
+  background:#0c120a;color:var(--lcd);padding:6px 12px;margin-top:10px;
+  border:2px solid #3a3f33;font-size:13px;letter-spacing:.08em;white-space:nowrap;overflow:hidden;
+  text-shadow:0 0 6px rgba(125,255,107,.5);
+}
+
+h2{font-size:18px;letter-spacing:.02em;margin-bottom:10px;text-transform:lowercase}
+p{margin-bottom:12px}
+p.soft{color:#4a4d44}
+.kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#4a5c1e;margin-bottom:6px}
+.lead{font-size:17px;line-height:1.5}
+a{color:#2d4fb0}
+
+/* transport buttons */
+.transport{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+button{
+  font-family:inherit;font-size:13px;font-weight:bold;
+  color:var(--ink);
+  background:linear-gradient(#e6e9dc,#aeb29f);
+  border:2px solid;border-color:#f7f9ef #6c7063 #6c7063 #f7f9ef;
+  padding:6px 14px;cursor:pointer;min-width:44px;
+}
+button:active{border-color:#6c7063 #f7f9ef #f7f9ef #6c7063}
+button:focus-visible{outline:2px dashed var(--sel);outline-offset:2px}
+.seek{height:10px;margin-top:14px;background:#7d8074;border:1px solid #4a4d44;position:relative}
+.seek i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--lime)}
+
+/* playlist */
+.playlist{background:#0f140c;border:2px solid #3a3f33;padding:6px 0;margin-top:10px}
+.track{
+  display:grid;grid-template-columns:34px 1fr;gap:6px;
+  padding:8px 12px;color:var(--lcd);font-size:14px;
+  text-shadow:0 0 4px rgba(125,255,107,.35);
+}
+.track:nth-child(odd){background:#121a10}
+.track.sel{background:var(--sel);color:#fff;text-shadow:none}
+.track span.n{opacity:.7}
+.track small{display:block;color:#b7e8ac;opacity:.85;font-size:13px;margin-top:2px}
+.track.sel small{color:#dfe7ff}
+
+.dissonance{display:grid;gap:10px;grid-template-columns:1fr;margin:10px 0 4px}
+@media (min-width:520px){.dissonance{grid-template-columns:1fr 1fr}}
+.dissonance .cell{background:#e3e6d9;border:1px solid #6c7063;padding:12px}
+.dissonance .cell b{display:block;margin-bottom:6px;text-transform:lowercase}
+
+.close{font-size:14px}
+.sign{margin-top:8px;color:#4a4d44}
+footer{max-width:560px;margin:14px auto 0;text-align:center;font-size:12px;color:#fff3dc;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+footer a{color:#fff3dc}
+</style>
 </head>
 <body>
-  <main class="container">
-    <header class="header">
-      <h1 contenteditable="true">inner inter</h1>
-      <p contenteditable="true">a listening chamber — a portal for ritual, sound, and study.</p>
-      <nav class="nav">
-        <a href="helleroid.html">helleroid</a>
-        <a href="spectra.html">spectra</a>
-        <a href="rythms.html">rythms</a>
-        <a href="rituals.html">rituals</a>
-        <a href="/resonantbodies/">resonant bodies</a>
-        <a href="xfiles.html">xfile</a>
-        <a href="teaspace.html">teaspace</a>
-        <a href="clarity.html">clarity (podcast)</a>
-        <a href="connect.html">connect</a>
-      </nav>
-    </header>
+<main class="stack">
 
-    <section class="grid">
-      <article class="card">
-        <h3 contenteditable="true">Latest transmission</h3>
-        <p contenteditable="true">a short note about what’s new; link to latest podcast or release.</p>
-        <div class="player">
-          <button id="prev-track" class="btn">prev</button>
-          <button id="play-toggle" class="btn">play</button>
-          <button id="next-track" class="btn">next</button>
-          <div style="margin-left:12px;color:var(--muted)" id="track-title">no track</div>
-        </div>
-      </article>
+  <!-- hero: the player window -->
+  <section class="win" aria-label="inner internet">
+    <div class="titlebar"><span>inner internet</span><span class="btns"><span>_</span><span>□</span><span>x</span></span></div>
+    <div class="menubar"><span>statement</span><span>practice</span><span>timer</span></div>
+    <div class="body">
+      <div class="lcd" role="presentation">
+        <div class="big">inner<br>internet</div>
+        <div class="small">a space for presence</div>
+      </div>
+      <div class="ticker" aria-hidden="true">we are connected in another way than our phones are · we are connected in another way than our phones are ·</div>
+      <p style="margin-top:14px">we are connected in another way than our phones are. this is a place to remember that, and to practice it together.</p>
+    </div>
+  </section>
 
-      <article class="card">
-        <h3 contenteditable="true">Tea & Ritual</h3>
-        <p contenteditable="true">link to teaspace, recipes, and short rituals.</p>
-        <img src="/mnt/data/D6EC8F81-1C40-4D13-B2D8-A88A42F1E5CC.jpeg" alt="teaspace" style="max-width:100%;border-radius:8px;margin-top:12px">
-      </article>
+  <!-- what i see -->
+  <section class="win" aria-label="what i see">
+    <div class="titlebar"><span>what i see</span><span class="btns"><span>_</span><span>x</span></span></div>
+    <div class="body">
+      <p class="lead">observing the world right now, i see how much of us lives inside a screen.</p>
+      <p>it feels like we are so connected and disconnected at the same time. we can reach almost anyone, and still many of us feel alone at the table, on the bus, in the room where we are supposed to be together.</p>
+      <p>i still believe what i believed as a child and as a teenager, and at some level in my soul i still believe it now: we are humans, and we are connected in a way that our technologies do not hold for us.</p>
+    </div>
+  </section>
 
-      <article class="card">
-        <h3 contenteditable="true">InnerQuest</h3>
-        <p contenteditable="true">explore the map and unlock pieces of work.</p>
-        <div id="innerquest"></div>
-      </article>
+  <!-- the pain i know -->
+  <section class="win" aria-label="why this is personal">
+    <div class="titlebar"><span>why this is personal</span><span class="btns"><span>_</span><span>x</span></span></div>
+    <div class="body">
+      <p>for me, the difficulty is this. i am neurodivergent, and connecting with people does not come easily. there is often a challenge in it, a kind of effort that other people may not see.</p>
+      <p>i do it anyway. it matters to me, and i think many people carry some version of this. we do not have to meet that feeling alone.</p>
+    </div>
+  </section>
 
-      <article class="card">
-        <h3 contenteditable="true">Recent writings</h3>
-        <p><a href="blog.html" style="color:var(--accent)">enter the log</a></p>
-      </article>
-   <section id="resonantbodies">
+  <!-- the idea -->
+  <section class="win" aria-label="the idea">
+    <div class="titlebar"><span>the idea</span><span class="btns"><span>_</span><span>x</span></span></div>
+    <div class="body">
+      <p class="lead">i believe that if we build a common understanding of how to live with less dependency on our smartphones, we can live better lives.</p>
+      <p>this is about being more conscious: about being present, and about being kind. it can start small, with one room, one cup of tea, one hour where the phone waits somewhere else.</p>
+      <p class="soft">this is a shared practice. we try it together, notice what helps, and share what we find.</p>
+    </div>
+  </section>
 
-    <footer style="margin-top:36px;text-align:center;color:var(--muted)">
-      <small>© inner inter — handcrafted in berlin</small>
-    </footer>
-  </main>
-  <script src="js/player.js"></script>
+  <!-- the dissonance -->
+  <section class="win" aria-label="the dissonance">
+    <div class="titlebar"><span>the dissonance</span><span class="btns"><span>_</span><span>x</span></span></div>
+    <div class="body">
+      <h2>i love technology</h2>
+      <p>i love what a single device can make possible: a song sent across the world, a tool that lets me build a whole world alone in my room, a way to find people who think like me.</p>
+      <p>i also understand what living with a smartphone costs. every notification is a small pull on attention. after a while, reaching for the phone becomes a reflex, and the freedom to simply be somewhere goes quiet.</p>
+      <div class="dissonance">
+        <div class="cell"><b>what technology can do</b>carry a whole library in your pocket. make music with people you will never meet. build and share tools that help others live better.</div>
+        <div class="cell"><b>what life can do</b>sit with a cup of tea and let time be slow. notice the person in front of you. walk somewhere without a map. make something with your hands.</div>
+      </div>
+      <p class="soft" style="margin-top:12px">the aim is to choose: to use the tool when it serves us, and to put it down when life is calling.</p>
+    </div>
+  </section>
+
+  <!-- practices as a playlist -->
+  <section class="win" aria-label="practices">
+    <div class="titlebar"><span>practices</span><span class="btns"><span>_</span><span>x</span></span></div>
+    <div class="body">
+      <p>small rituals to begin with.</p>
+      <div class="playlist">
+        <div class="track sel"><span class="n">1.</span><div>tea, without a screen<small>put the phone in another room. make one pot of tea and sit with it for as long as it lasts. notice the temperature, the smell, the first sip.</small></div></div>
+        <div class="track"><span class="n">2.</span><div>a walk, listening<small>walk one short route with the phone in a pocket. let the street sounds be the only thing that tells you where you are.</small></div></div>
+        <div class="track"><span class="n">3.</span><div>a kind word, in person<small>say one honest, kind thing to someone face to face today. keep it simple. the connection is in the being there.</small></div></div>
+        <div class="track"><span class="n">4.</span><div>a circle<small>gather a few people for an hour of shared quiet or shared tea. each person says one sentence about how they are, and then nobody has to fill the silence.</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- timer as the player -->
+  <section class="win" aria-label="ten minutes away from the screen">
+    <div class="titlebar"><span>ten minutes away from the screen</span><span class="btns"><span>_</span><span>x</span></span></div>
+    <div class="body">
+      <p>set the timer, turn the phone face down, and sit or stand still. you do not have to do anything else.</p>
+      <div class="lcd" style="margin-top:10px">
+        <div class="big" id="clock" aria-live="polite">10:00</div>
+        <div class="small" id="note">when the time is over, look up. notice how you feel.</div>
+      </div>
+      <div class="seek" aria-hidden="true"><i id="bar"></i></div>
+      <div class="transport">
+        <button id="start" type="button">▶ begin</button>
+        <button id="reset" type="button">■ reset</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- invitation -->
+  <section class="win" aria-label="an invitation">
+    <div class="titlebar"><span>an invitation</span><span class="btns"><span>_</span><span>x</span></span></div>
+    <div class="body close">
+      <h2>come and practice with us</h2>
+      <p>inner internet is a concept in progress. it grows with the people who try these practices and tell us what they found.</p>
+      <p class="soft">enter the <a href="portal.html">portal</a> for sound, rituals and study.</p>
+      <div class="sign">— anna · helleroid</div>
+    </div>
+  </section>
+
+</main>
+
+<footer>inner internet · a concept in progress</footer>
+
+<script>
+(function(){
+  var TOTAL = 600;
+  var left = TOTAL;
+  var timer = null;
+  var clock = document.getElementById('clock');
+  var note = document.getElementById('note');
+  var startBtn = document.getElementById('start');
+  var resetBtn = document.getElementById('reset');
+  var bar = document.getElementById('bar');
+  var DONE = 'when the time is over, look up. notice how you feel.';
+
+  function fmt(s){
+    var m = Math.floor(s / 60);
+    var r = s % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+  }
+  function paint(){
+    clock.textContent = fmt(left);
+    bar.style.width = ((TOTAL - left) / TOTAL * 100) + '%';
+  }
+  function stop(){
+    if (timer) { clearInterval(timer); timer = null; }
+    startBtn.textContent = '▶ begin';
+  }
+  startBtn.addEventListener('click', function(){
+    if (timer) { stop(); note.textContent = 'paused. the time is still yours.'; return; }
+    if (left === 0) { left = TOTAL; paint(); }
+    startBtn.textContent = '❚❚ pause';
+    note.textContent = 'stay with what is here.';
+    timer = setInterval(function(){
+      left -= 1;
+      paint();
+      if (left <= 0) {
+        stop();
+        left = 0;
+        paint();
+        note.textContent = DONE;
+      }
+    }, 1000);
+  });
+  resetBtn.addEventListener('click', function(){
+    stop();
+    left = TOTAL;
+    paint();
+    note.textContent = DONE;
+  });
+  paint();
+})();
+</script>
 </body>
 </html>
