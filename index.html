@@ -1,286 +1,185 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="en"><head><meta charset="utf-8">
 <title>inner internet</title>
-<meta name="description" content="inner internet: a quiet space about presence, kindness and living with less dependency on smartphones. small practices to try alone or together.">
+<meta name="description" content="inner internet. the collective chamber of synchronization: a quiet space about presence, kindness and living with less dependency on smartphones. this space is being built.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05040a">
+<meta name="claude:search" content="The home page of inner internet, an online chamber where everyone breathes in the same moment. A walk through an endless gothic nave with fractal arches, then a library of seven studies as rose windows, small practices, a ten minute timer and a form for wishes.">
+<link rel="preload" href="f/bodoni.woff" as="font" type="font/woff" crossorigin>
 <style>
-:root{
-  --lime:#c9f25a;
-  --lime-d:#9cc23a;
-  --lcd:#7dff6b;
-  --lcd-dim:#2f6b2a;
-  --ink:#1b1d14;
-  --panel:#c9ccc2;
-  --panel-d:#8c8f86;
-  --sel:#2d4fb0;
-  --bg1:#e7a25a;
-  --bg2:#f4d9a2;
-  --bg3:#b56a33;
-}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{
-  min-height:100vh;
-  font-family:"Courier New",Courier,monospace;
-  font-size:15px;
-  line-height:1.6;
-  color:var(--ink);
-  background:
-    repeating-radial-gradient(circle at 50% 42%, rgba(255,255,255,.22) 0 2px, transparent 2px 22px),
-    radial-gradient(circle at 50% 42%, var(--bg2) 0%, var(--bg1) 45%, var(--bg3) 100%);
-  padding:40px 16px 64px;
-}
-.stack{max-width:560px;margin:0 auto;display:grid;gap:22px}
+@font-face{font-family:bodoni;src:url(f/bodoni.woff);font-weight:500;font-display:swap}
+@font-face{font-family:bodoni;src:url(f/bodoni-italic.woff);font-style:italic;font-weight:400;font-display:swap}
+@font-face{font-family:montserrat;src:url(f/montserrat.woff);font-weight:400 600;font-display:swap}
+@font-face{font-family:robotomono;src:url(f/robotomono.woff);font-display:swap}
+@font-face{font-family:jacquard;src:url(f/jacquard.woff);font-display:block}
+/* bodoni speaks, montserrat is for reading, roboto mono is the typewriter. the gothic is only for names and for messages from the sound */
+:root{color-scheme:dark;--night:#05040a;--ink:#f3eff9;--soft:#b9b0cf;--lila:#c7b0ff;--pink:#ffb9d6;--line:#cdbcff38;--glass:#07050fcc}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;overflow-x:clip;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--night);color:var(--ink);font:400 17px/1.6 montserrat,Helvetica,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,.b{font-family:bodoni,Didot,"Bodoni MT",Georgia,serif;font-weight:500;margin:0;line-height:1.02;letter-spacing:-.022em}
+h2{font-size:clamp(42px,11.5vw,96px)}h3{font-size:clamp(27px,7vw,38px);line-height:1.08}
+.i{font-family:bodoni,Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.012em;line-height:1.24}
+.m{font:400 13px/1.5 robotomono,ui-monospace,Menlo,monospace;color:var(--soft);letter-spacing:-.01em}
+p{margin:0 0 1em;max-width:36em}a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+button,.btn{font:500 15px/1.2 montserrat,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--glass);border:1px solid var(--lila);border-radius:0;min-height:48px;padding:12px 20px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:10px}
+button:hover,.btn:hover{background:var(--lila);color:#0b0618}
+.go{background:var(--ink);color:#0b0618;border-color:var(--ink)}.go:hover{background:var(--pink);border-color:var(--pink)}
+:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#n,#c{position:fixed;inset:0;width:100%;height:100%;display:block}#n{z-index:-1;background:radial-gradient(60% 34% at 50% 40%,#4a3a86,transparent 70%),var(--night)}#c{z-index:2;pointer-events:none}
+section{position:relative;max-width:1120px;margin:auto;padding:96px 22px}.t{position:relative;z-index:3}
+.plate{display:block;pointer-events:none}
+#top{position:absolute;inset:0 0 auto;z-index:4;display:flex;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) 18px 0}
+#top a,#top button{background:none;border:0;padding:0;min-height:44px;font:400 13px robotomono,monospace;color:var(--ink);text-shadow:0 0 8px #000,0 0 2px #000;display:flex;align-items:center;text-decoration:none}#top button:hover{color:var(--pink)}
+#hero{height:100vh;height:100svh;min-height:560px;max-width:none;padding:0;overflow:clip}
+#low{position:absolute;z-index:3;inset:auto 0 0;padding:0 20px calc(22px + env(safe-area-inset-bottom));text-align:center;display:grid;justify-items:center;gap:10px}
+h1{font-size:min(23.5vw,190px);line-height:.80;letter-spacing:-.045em;text-shadow:0 0 34px #05040a,0 0 12px #05040a;margin-bottom:10px}
+h1 span{display:block}h1 i{display:inline-block;font-style:normal;transform-origin:50% 100%;will-change:transform}
+#low p{margin:0;max-width:26em;line-height:1.45;text-shadow:0 0 10px #05040a}#bw{font-size:clamp(27px,7vw,36px);color:var(--pink);text-shadow:0 0 18px #05040a}
+#low .m{color:var(--soft);text-wrap:balance}#low p{text-wrap:balance}
+.sg{position:relative;z-index:3;width:100%;max-width:760px;aspect-ratio:1024/320;margin:0 auto}
+.wide{width:132vw;max-width:1500px;left:50%;transform:translateX(-50%);margin:-20px 0 -10px}
+.arc{position:relative;z-index:3;max-width:1120px;margin:0 auto;padding:0 22px;opacity:.62}.arc svg{display:block;width:100%;height:auto}
+#date{margin-top:30px;border:1px solid var(--line);background:var(--glass);padding:22px;max-width:460px;display:grid;gap:8px;justify-items:start}#date .b{font-size:34px}
+.big{font-size:clamp(24px,6.3vw,38px)}
+#roses{list-style:none;margin:34px 0 0;padding:0;border-top:1px solid var(--line)}#roses button{width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 0;min-height:100px;display:grid;grid-template-columns:84px 1fr auto;gap:18px;text-align:left;justify-content:stretch}
+#roses .r{width:84px;height:84px;display:block}#roses .b{font-size:clamp(25px,6.6vw,32px);line-height:1.05}#roses button:hover{background:none;color:var(--pink)}#roses .m{display:block;margin-top:4px}
+@media(min-width:960px){#roses{display:grid;grid-template-columns:repeat(7,1fr);gap:18px;border:0;margin-top:56px}#roses button{grid-template-columns:1fr;border:0;gap:18px;justify-items:center;text-align:center;align-content:start}#roses .r{width:100%;height:auto;aspect-ratio:1}#roses .b{font-size:23px}#roses .ar{display:none}}
+.say{display:grid;gap:64px}.say>div{max-width:620px}.say .i{font-size:clamp(25px,6.6vw,38px);margin:0 0 .7em}.say>div:nth-child(even){margin-left:auto}
+#two{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);margin:22px 0 1em}#two div{background:#080612;padding:18px}#two h4{font:400 13px robotomono,monospace;color:var(--pink);margin:0 0 8px}@media(min-width:620px){#two{grid-template-columns:1fr 1fr}}
+#prac{list-style:none;margin:36px 0 0;padding:0;display:grid;gap:0}#prac li{border-top:1px solid var(--line);padding:22px 0 10px}#prac h3{margin-bottom:8px}@media(min-width:760px){#prac{grid-template-columns:1fr 1fr;column-gap:56px}}
+#pause{text-align:center}#pause p{margin-inline:auto}#clock{width:min(86vw,520px);aspect-ratio:1;margin:30px auto 0}#dig{font:400 clamp(58px,17vw,92px)/1 robotomono,monospace;letter-spacing:-.06em;margin:22px 0 4px;font-variant-numeric:tabular-nums}.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+#mf .g{display:grid;gap:30px;align-items:center}#mf img{width:100%;height:auto;display:block}#pl{min-height:120px;border:1px solid var(--line);background:var(--glass);display:grid;place-items:center;margin:20px 0 12px}#pl iframe{width:100%;height:120px;border:0}@media(min-width:800px){#mf .g{grid-template-columns:1fr 1fr;gap:56px}}
+#wh{display:grid;gap:34px;margin:34px 0 56px}@media(min-width:760px){#wh{grid-template-columns:1fr 1fr}}
+form{display:grid;gap:12px;max-width:560px}textarea,input[type=email]{font:inherit;color:var(--ink);background:var(--glass);border:1px solid #cdbcff70;border-radius:0;padding:14px;width:100%}textarea{min-height:120px;resize:vertical}
+footer{position:relative;z-index:3;border-top:1px solid var(--line);background:#05040a;padding:20px 22px calc(34px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:4px 28px}footer a,footer span{min-height:44px;display:flex;align-items:center}
+dialog{border:1px solid var(--lila);background:#080612;color:var(--ink);padding:0;width:min(620px,100%);max-width:100%;max-height:88vh;margin:auto auto 0}dialog::backdrop{background:#05040ad9}@media(min-width:760px){dialog{margin:auto}}
+#sh{padding:22px 22px calc(26px + env(safe-area-inset-bottom));display:grid;gap:22px}#sh h3{font-size:clamp(34px,9vw,46px);padding-right:92px}#x{position:absolute;right:14px;top:14px;min-height:44px;padding:8px 14px}#sh ul{list-style:none;margin:0;padding:0}#sh li a{display:flex;min-height:52px;align-items:center;gap:10px;border-top:1px solid var(--line);text-decoration:none}#sh li a::after{content:"→";margin-left:auto;font-family:robotomono,monospace}
+#shelf{aspect-ratio:16/9;border:1px solid var(--line);display:grid;place-items:center;text-align:center;padding:16px}#shelf:has(iframe){padding:0}#shelf iframe{width:100%;height:100%;border:0}#shelf.e{aspect-ratio:auto;min-height:92px}
+@media(min-width:900px){section{padding:140px 40px}#low{justify-items:start;text-align:left;padding:0 0 46px 5vw}h1{font-size:min(15vw,30vh);line-height:.88}.wide{width:100vw}}
+@media(max-height:640px) and (max-width:899px){h1{font-size:19vw}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<canvas id="n" aria-hidden="true"></canvas><canvas id="c" aria-hidden="true"></canvas>
+<nav id="top"><a href="https://helleroid.space">← helleroid.space</a><button id="snd" aria-pressed="false">sound on</button></nav>
+<main>
+<section id="hero"><div id="low">
+<h1 aria-label="inner internet"><span id="w1"></span><span id="w2"></span></h1>
+<div class="i" id="bw" aria-live="off">breathe in</div>
+<p>the collective chamber of synchronization</p>
+<p class="m">everyone who is here breathes in the same moment.<br>this space is being built.</p>
+</div></section>
 
-/* window frame, winamp-style */
-.win{
-  background:var(--panel);
-  border:2px solid;
-  border-color:#f3f5ea #5b5e55 #5b5e55 #f3f5ea;
-  box-shadow:0 14px 40px rgba(60,30,0,.35);
-}
-.titlebar{
-  display:flex;align-items:center;justify-content:space-between;gap:8px;
-  background:linear-gradient(var(--lime),var(--lime-d));
-  border-bottom:1px solid #5b6a1e;
-  padding:4px 8px;
-  font-weight:bold;letter-spacing:.14em;text-transform:uppercase;
-  font-size:12px;color:var(--ink);
-}
-.titlebar .btns{display:flex;gap:4px}
-.titlebar .btns span{
-  display:inline-block;width:14px;height:12px;line-height:9px;text-align:center;
-  background:var(--panel);border:1px solid #5b5e55;font-size:10px;
-}
-.menubar{
-  background:var(--lime);
-  border-bottom:1px solid #6f8428;
-  display:flex;gap:14px;padding:3px 10px;font-size:13px;
-}
-.menubar span{text-decoration:underline}
-.body{padding:18px 18px 20px}
+<section id="sync"><div class="t"><h2>we connect<br>at a certain time</h2>
+<p class="i big" style="margin:28px 0 0;max-width:24em">here online we connect at a certain time and do certain practices, spiritually. with our attention in intention we have a chance to change. we change the frequency.</p>
+<div id="date"><span class="m">the first synchronization</span><span class="b" id="nd"></span><span class="m" id="nt"></span><button id="cal">put it in my calendar</button></div></div></section>
 
-/* LCD display */
-.lcd{
-  background:#0c120a;
-  border:2px solid #3a3f33;
-  color:var(--lcd);
-  padding:14px 16px;
-  text-shadow:0 0 6px rgba(125,255,107,.55);
-  font-family:"Courier New",Courier,monospace;
-}
-.lcd .big{font-size:clamp(40px,9vw,64px);font-weight:bold;letter-spacing:.06em;line-height:1}
-.lcd .small{font-size:13px;opacity:.85;margin-top:8px;text-transform:uppercase;letter-spacing:.1em}
-.ticker{
-  background:#0c120a;color:var(--lcd);padding:6px 12px;margin-top:10px;
-  border:2px solid #3a3f33;font-size:13px;letter-spacing:.08em;white-space:nowrap;overflow:hidden;
-  text-shadow:0 0 6px rgba(125,255,107,.5);
-}
+<div class="sg wide plate" data-s="not yet remembered" data-seed="4"></div>
 
-h2{font-size:18px;letter-spacing:.02em;margin-bottom:10px;text-transform:lowercase}
-p{margin-bottom:12px}
-p.soft{color:#4a4d44}
-.kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#4a5c1e;margin-bottom:6px}
-.lead{font-size:17px;line-height:1.5}
-a{color:#2d4fb0}
+<section id="lib"><div class="t"><h2>the library</h2><p style="margin-top:18px">how to think, how to be aware, how to explore consciousness. and the tools for it. touch one of the seven.</p>
+<ul id="roses"></ul></div></section>
 
-/* transport buttons */
-.transport{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:14px}
-button{
-  font-family:inherit;font-size:13px;font-weight:bold;
-  color:var(--ink);
-  background:linear-gradient(#e6e9dc,#aeb29f);
-  border:2px solid;border-color:#f7f9ef #6c7063 #6c7063 #f7f9ef;
-  padding:6px 14px;cursor:pointer;min-width:44px;
-}
-button:active{border-color:#6c7063 #f7f9ef #f7f9ef #6c7063}
-button:focus-visible{outline:2px dashed var(--sel);outline-offset:2px}
-.seek{height:10px;margin-top:14px;background:#7d8074;border:1px solid #4a4d44;position:relative}
-.seek i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--lime)}
+<div class="arc" data-a="1"></div>
+<section id="see"><div class="t say">
+<div><p class="i">observing the world right now, i see how much of us lives inside a screen.</p>
+<p>it feels like we are so connected and disconnected at the same time. we can reach almost anyone, and still many of us feel alone at the table, on the bus, in the room where we are supposed to be together.</p>
+<p>i still believe what i believed as a child and as a teenager, and at some level in my soul i still believe it now: we are humans, and we are connected in a way that our technologies do not hold for us.</p></div>
+<div><h3 style="margin-bottom:16px">why this is personal</h3><p>for me, the difficulty is this. i am neurodivergent, and connecting with people does not come easily. there is often a challenge in it, a kind of effort that other people may not see.</p>
+<p>i do it anyway. it matters to me, and i think many people carry some version of this. we do not have to meet that feeling alone.</p></div>
+<div><p class="i">i believe that if we build a common understanding of how to live with less dependency on our smartphones, we can live better lives.</p>
+<p>this is about being more conscious: about being present, and about being kind. it can start small, with one room, one cup of tea, one hour where the phone waits somewhere else.</p></div>
+<div><h3 style="margin-bottom:16px">i love technology</h3><p>i love what a single device can make possible: a song sent across the world, a tool that lets me build a whole world alone in my room, a way to find people who think like me.</p>
+<p>i also understand what living with a smartphone costs. every notification is a small pull on attention. after a while, reaching for the phone becomes a reflex, and the freedom to simply be somewhere goes quiet.</p>
+<div id="two"><div><h4>what technology can do</h4>carry a whole library in your pocket. make music with people you will never meet. build and share tools that help others live better.</div><div><h4>what life can do</h4>sit with a cup of tea and let time be slow. notice the person in front of you. walk somewhere without a map. make something with your hands.</div></div>
+<p>the aim is to choose: to use the tool when it serves us, and to put it down when life is calling.</p></div>
+</div></section>
 
-/* playlist */
-.playlist{background:#0f140c;border:2px solid #3a3f33;padding:6px 0;margin-top:10px}
-.track{
-  display:grid;grid-template-columns:34px 1fr;gap:6px;
-  padding:8px 12px;color:var(--lcd);font-size:14px;
-  text-shadow:0 0 4px rgba(125,255,107,.35);
-}
-.track:nth-child(odd){background:#121a10}
-.track.sel{background:var(--sel);color:#fff;text-shadow:none}
-.track span.n{opacity:.7}
-.track small{display:block;color:#b7e8ac;opacity:.85;font-size:13px;margin-top:2px}
-.track.sel small{color:#dfe7ff}
+<div class="arc" data-a="2"></div>
+<section id="practice"><div class="t"><h2>small rituals<br>to begin with</h2>
+<ul id="prac">
+<li><h3>tea, without a screen</h3><p>put the phone in another room. make one pot of tea and sit with it for as long as it lasts. notice the temperature, the smell, the first sip.</p></li>
+<li><h3>a walk, listening</h3><p>walk one short route with the phone in a pocket. let the street sounds be the only thing that tells you where you are.</p></li>
+<li><h3>a kind word, in person</h3><p>say one honest, kind thing to someone face to face today. keep it simple. the connection is in the being there.</p></li>
+<li><h3>a circle</h3><p>gather a few people for an hour of shared quiet or shared tea. each person says one sentence about how they are, and then nobody has to fill the silence.</p></li>
+</ul></div></section>
 
-.dissonance{display:grid;gap:10px;grid-template-columns:1fr;margin:10px 0 4px}
-@media (min-width:520px){.dissonance{grid-template-columns:1fr 1fr}}
-.dissonance .cell{background:#e3e6d9;border:1px solid #6c7063;padding:12px}
-.dissonance .cell b{display:block;margin-bottom:6px;text-transform:lowercase}
+<section id="pause"><div class="t"><h2>ten minutes away<br>from the screen</h2><p style="margin-top:20px">set the timer, turn the phone face down, and sit or stand still. you do not have to do anything else.</p></div>
+<div class="plate" id="clock"></div>
+<div class="t"><div id="dig" role="timer">10:00</div><p class="m" id="note" aria-live="polite">every ten seconds one small window fills with light.</p><div class="row"><button id="go" class="go">begin</button><button id="again">start again</button></div></div></section>
 
-.close{font-size:14px}
-.sign{margin-top:8px;color:#4a4d44}
-footer{max-width:560px;margin:14px auto 0;text-align:center;font-size:12px;color:#fff3dc;text-shadow:0 1px 2px rgba(0,0,0,.4)}
-footer a{color:#fff3dc}
-</style>
-</head>
-<body>
-<main class="stack">
+<section id="mf"><h2 class="vh">mental filter</h2><div class="sg plate" data-s="mental filter" data-seed="3"></div>
+<div class="t g" style="margin-top:14px"><img src="mental-filter.webp" alt="the cover of mental filter: a blue face like marble on grey, scattered silver and scribbled letters" width="900" height="900" loading="lazy">
+<div><p class="m">mental filter. helleroid, 2023</p><div class="i big" style="margin-bottom:18px">scientists connect.<br>technologies connect.<br>industries connect.</div><p>i believe that collaboration is possible with intention.</p>
+<div id="pl"><button id="play">play it here</button></div><p class="m">the player comes from bandcamp when you press play. <a href="https://innerinter.bandcamp.com/album/mental-filter">open it on bandcamp</a></p></div></div></section>
 
-  <!-- hero: the player window -->
-  <section class="win" aria-label="inner internet">
-    <div class="titlebar"><span>inner internet</span><span class="btns"><span>_</span><span>□</span><span>x</span></span></div>
-    <div class="menubar"><span>statement</span><span>practice</span><span>timer</span></div>
-    <div class="body">
-      <div class="lcd" role="presentation">
-        <div class="big">inner<br>internet</div>
-        <div class="small">a space for presence</div>
-      </div>
-      <div class="ticker" aria-hidden="true">we are connected in another way than our phones are · we are connected in another way than our phones are ·</div>
-      <p style="margin-top:14px">we are connected in another way than our phones are. this is a place to remember that, and to practice it together.</p>
-    </div>
-  </section>
-
-  <!-- what i see -->
-  <section class="win" aria-label="what i see">
-    <div class="titlebar"><span>what i see</span><span class="btns"><span>_</span><span>x</span></span></div>
-    <div class="body">
-      <p class="lead">observing the world right now, i see how much of us lives inside a screen.</p>
-      <p>it feels like we are so connected and disconnected at the same time. we can reach almost anyone, and still many of us feel alone at the table, on the bus, in the room where we are supposed to be together.</p>
-      <p>i still believe what i believed as a child and as a teenager, and at some level in my soul i still believe it now: we are humans, and we are connected in a way that our technologies do not hold for us.</p>
-    </div>
-  </section>
-
-  <!-- the pain i know -->
-  <section class="win" aria-label="why this is personal">
-    <div class="titlebar"><span>why this is personal</span><span class="btns"><span>_</span><span>x</span></span></div>
-    <div class="body">
-      <p>for me, the difficulty is this. i am neurodivergent, and connecting with people does not come easily. there is often a challenge in it, a kind of effort that other people may not see.</p>
-      <p>i do it anyway. it matters to me, and i think many people carry some version of this. we do not have to meet that feeling alone.</p>
-    </div>
-  </section>
-
-  <!-- the idea -->
-  <section class="win" aria-label="the idea">
-    <div class="titlebar"><span>the idea</span><span class="btns"><span>_</span><span>x</span></span></div>
-    <div class="body">
-      <p class="lead">i believe that if we build a common understanding of how to live with less dependency on our smartphones, we can live better lives.</p>
-      <p>this is about being more conscious: about being present, and about being kind. it can start small, with one room, one cup of tea, one hour where the phone waits somewhere else.</p>
-      <p class="soft">this is a shared practice. we try it together, notice what helps, and share what we find.</p>
-    </div>
-  </section>
-
-  <!-- the dissonance -->
-  <section class="win" aria-label="the dissonance">
-    <div class="titlebar"><span>the dissonance</span><span class="btns"><span>_</span><span>x</span></span></div>
-    <div class="body">
-      <h2>i love technology</h2>
-      <p>i love what a single device can make possible: a song sent across the world, a tool that lets me build a whole world alone in my room, a way to find people who think like me.</p>
-      <p>i also understand what living with a smartphone costs. every notification is a small pull on attention. after a while, reaching for the phone becomes a reflex, and the freedom to simply be somewhere goes quiet.</p>
-      <div class="dissonance">
-        <div class="cell"><b>what technology can do</b>carry a whole library in your pocket. make music with people you will never meet. build and share tools that help others live better.</div>
-        <div class="cell"><b>what life can do</b>sit with a cup of tea and let time be slow. notice the person in front of you. walk somewhere without a map. make something with your hands.</div>
-      </div>
-      <p class="soft" style="margin-top:12px">the aim is to choose: to use the tool when it serves us, and to put it down when life is calling.</p>
-    </div>
-  </section>
-
-  <!-- practices as a playlist -->
-  <section class="win" aria-label="practices">
-    <div class="titlebar"><span>practices</span><span class="btns"><span>_</span><span>x</span></span></div>
-    <div class="body">
-      <p>small rituals to begin with.</p>
-      <div class="playlist">
-        <div class="track sel"><span class="n">1.</span><div>tea, without a screen<small>put the phone in another room. make one pot of tea and sit with it for as long as it lasts. notice the temperature, the smell, the first sip.</small></div></div>
-        <div class="track"><span class="n">2.</span><div>a walk, listening<small>walk one short route with the phone in a pocket. let the street sounds be the only thing that tells you where you are.</small></div></div>
-        <div class="track"><span class="n">3.</span><div>a kind word, in person<small>say one honest, kind thing to someone face to face today. keep it simple. the connection is in the being there.</small></div></div>
-        <div class="track"><span class="n">4.</span><div>a circle<small>gather a few people for an hour of shared quiet or shared tea. each person says one sentence about how they are, and then nobody has to fill the silence.</small></div></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- timer as the player -->
-  <section class="win" aria-label="ten minutes away from the screen">
-    <div class="titlebar"><span>ten minutes away from the screen</span><span class="btns"><span>_</span><span>x</span></span></div>
-    <div class="body">
-      <p>set the timer, turn the phone face down, and sit or stand still. you do not have to do anything else.</p>
-      <div class="lcd" style="margin-top:10px">
-        <div class="big" id="clock" aria-live="polite">10:00</div>
-        <div class="small" id="note">when the time is over, look up. notice how you feel.</div>
-      </div>
-      <div class="seek" aria-hidden="true"><i id="bar"></i></div>
-      <div class="transport">
-        <button id="start" type="button">▶ begin</button>
-        <button id="reset" type="button">■ reset</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- invitation -->
-  <section class="win" aria-label="an invitation">
-    <div class="titlebar"><span>an invitation</span><span class="btns"><span>_</span><span>x</span></span></div>
-    <div class="body close">
-      <h2>come and practice with us</h2>
-      <p>inner internet is a concept in progress. it grows with the people who try these practices and tell us what they found.</p>
-      <p class="soft">enter the <a href="portal.html">portal</a> for sound, rituals and study.</p>
-      <div class="sign">— anna · helleroid</div>
-    </div>
-  </section>
-
+<section id="meet"><div class="t"><h2>and in a room</h2>
+<div id="wh"><div><h3 style="margin-bottom:8px">online</h3><p id="on"></p></div><div><h3 style="margin-bottom:8px">berlin</h3><p id="off"></p></div></div>
+<form id="f"><label for="wish"><h3>what would you love to discover?</h3></label><textarea id="wish" name="wish" required maxlength="2000"></textarea><label for="mail" class="m">your email, only if you want an answer or news about the next date</label><input type="email" id="mail" name="mail" autocomplete="email"><button class="go">send it to her</button><p class="m" id="fs" role="status" style="margin:0"></p></form></div></section>
 </main>
-
-<footer>inner internet · a concept in progress</footer>
-
+<footer class="m"><a href="https://helleroid.space/world/">walk her world</a><a href="resonantbodies/">resonant bodies</a><a href="https://www.youtube.com/@helleroid">youtube</a><span>inner internet, berlin</span></footer>
+<dialog id="d" aria-labelledby="dn"><div id="sh"><button id="x">close</button><h3 id="dn"></h3><div><p class="m">the shelf</p><div id="shelf"></div></div><div id="tr"><p class="m">travel</p><ul id="tl"></ul></div><button id="ask" class="go">tell her what is missing here</button></div></dialog>
+<script src="inner.js"></script><script src="gothic.js"></script>
 <script>
-(function(){
-  var TOTAL = 600;
-  var left = TOTAL;
-  var timer = null;
-  var clock = document.getElementById('clock');
-  var note = document.getElementById('note');
-  var startBtn = document.getElementById('start');
-  var resetBtn = document.getElementById('reset');
-  var bar = document.getElementById('bar');
-  var DONE = 'when the time is over, look up. notice how you feel.';
+{
+const $=i=>document.getElementById(i),I=window.INNER,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* ---- one breath for everybody: ten seconds, counted from the same clock on every device */
+const BR=10000,IN=.45,breath=n=>{const p=(n%BR)/BR,k=p<IN?p/IN:1-(p-IN)/(1-IN);return{in:p<IN,k:k*k*(3-2*k),p}},now=()=>window.__at??Date.now();
+/* ---- the name, letters that breathe */
+const put=(id,w,o)=>[...w].forEach((l,i)=>{const e=document.createElement('i');e.textContent=l;e.dataset.k=i+o;e.setAttribute('aria-hidden','true');$(id).append(e)});put('w1','inner',0);put('w2','internet',6);const L=[...document.querySelectorAll('h1 i')];
+document.querySelectorAll('.arc').forEach(e=>e.innerHTML=GOTHIC.arcade(innerWidth<700?4:9,+e.dataset.a+2));
 
-  function fmt(s){
-    var m = Math.floor(s / 60);
-    var r = s % 60;
-    return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
-  }
-  function paint(){
-    clock.textContent = fmt(left);
-    bar.style.width = ((TOTAL - left) / TOTAL * 100) + '%';
-  }
-  function stop(){
-    if (timer) { clearInterval(timer); timer = null; }
-    startBtn.textContent = '▶ begin';
-  }
-  startBtn.addEventListener('click', function(){
-    if (timer) { stop(); note.textContent = 'paused. the time is still yours.'; return; }
-    if (left === 0) { left = TOTAL; paint(); }
-    startBtn.textContent = '❚❚ pause';
-    note.textContent = 'stay with what is here.';
-    timer = setInterval(function(){
-      left -= 1;
-      paint();
-      if (left <= 0) {
-        stop();
-        left = 0;
-        paint();
-        note.textContent = DONE;
-      }
-    }, 1000);
-  });
-  resetBtn.addEventListener('click', function(){
-    stop();
-    left = TOTAL;
-    paint();
-    note.textContent = DONE;
-  });
-  paint();
-})();
-</script>
-</body>
-</html>
+/* ---- dates */
+const at=I.sync.at?new Date(I.sync.at):null,B={timeZone:'Europe/Berlin'};
+function next(){if(!at){$('nd').textContent='the date comes soon';$('nt').textContent='it will be announced on this page';$('cal').hidden=true;$('cal').style.display='none';$('on').textContent='the first date is announced here.';return}
+ const d=at.toLocaleDateString('en-GB',{...B,weekday:'long',day:'numeric',month:'long'}).replace(',','').toLowerCase(),h=at.toLocaleTimeString('en-GB',{...B,hour:'2-digit',minute:'2-digit'}),m=Math.floor((at-now())/6e4),end=m<-(I.sync.minutes||30);
+ $('nd').textContent=d;$('nt').textContent=(end?'it happened at ':'')+h+' in berlin'+(I.sync.line?', '+I.sync.line:'')+(m>0?'. in '+(m>=1440?Math.floor(m/1440)+' days and ':'')+Math.floor(m%1440/60)+' hours'+(m<1440?' '+m%60+' minutes':''):end?'':'. we are here now.');
+ $('on').textContent=end?'the next date is announced here.':d+', '+h+' in berlin. '+(I.sync.link?'':'the way in will be on this page.')}
+next();setInterval(next,30000);$('off').textContent=I.offline.at?I.offline.at+'. '+I.offline.line:'we also meet offline, in berlin. the meetings are announced here.';
+$('cal').onclick=async()=>{const z=d=>d.toISOString().replace(/[-:]|\.\d+/g,''),t=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//inner internet//EN','BEGIN:VEVENT','UID:sync-'+z(at)+'@innerinter.net','DTSTAMP:'+z(new Date()),'DTSTART:'+z(at),'DTEND:'+z(new Date(+at+(I.sync.minutes||30)*6e4)),'SUMMARY:inner internet, synchronization','URL:https://innerinter.net','END:VEVENT','END:VCALENDAR'].join('\r\n'),b=new Blob([t],{type:'text/calendar'});
+ const dl=await Promise.race([window.claude?.use?.('downloads')??null,new Promise(r=>setTimeout(r,1500,null))]).catch(()=>null);if(dl){dl.save({filename:'inner-internet.ics',data:b}).catch(()=>{});return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='inner-internet.ics';a.click()};
+
+/* ---- the library: seven studies, seven roses with three to nine petals */
+let hot=-1;const RO=I.studies.slice(0,7).map((s,i)=>{const l=document.createElement('li'),b=document.createElement('button'),r=document.createElement('span'),w=document.createElement('span'),n=document.createElement('span'),m=document.createElement('span'),a=document.createElement('span');r.className='r plate';n.className='b';n.textContent=s.name;m.className='m';const k=s.travel.length;m.textContent=s.playlist?'open the shelf':k?k+(k>1?' doors open':' door open'):'being filled';a.className='m ar';a.textContent='→';w.append(n,m);n.style.display='block';b.append(r,w,a);b.onclick=()=>open(s);b.onpointerenter=b.onfocus=()=>hot=i;b.onpointerleave=b.onblur=()=>hot=-1;l.append(b);$('roses').append(l);return{e:r,n:i+3,on:0}});
+let cur=null;const yt=l=>{const f=document.createElement('iframe');f.src=l;f.allow='encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title='video player';return f};
+function open(s){cur=s;$('dn').textContent=s.name;const h=$('shelf');h.textContent='';h.classList.toggle('e',!s.playlist);if(s.playlist){const b=document.createElement('button');b.textContent='open the shelf (plays from youtube)';b.onclick=()=>h.replaceChildren(yt('https://www.youtube-nocookie.com/embed/videoseries?list='+encodeURIComponent(s.playlist)));h.append(b)}else h.textContent='the shelf is being filled. her playlist comes here.';
+ $('tr').hidden=!s.travel.length;$('tl').replaceChildren(...s.travel.map(([n,u])=>{const l=document.createElement('li'),a=document.createElement('a');a.href=u;a.textContent=n;if(u[0]=='#')a.onclick=()=>$('d').close();l.append(a);return l}));$('d').showModal()}
+const shut=()=>$('d').close();$('x').onclick=shut;$('d').onclick=e=>{if(e.target==$('d'))shut()};$('d').onclose=()=>$('shelf').textContent='';
+$('ask').onclick=()=>{const n=cur.name;shut();const w=$('wish');if(!w.value.trim())w.value='in '+n+': ';$('f').scrollIntoView({block:'center'});w.focus({preventScroll:true})};
+
+/* ---- ten minutes, counted by the clock and not by the page, so it stays right when the phone sleeps */
+const TEN=6e5;let end=0,rest=TEN,run=false;const left=()=>run?Math.max(0,end-now()):rest,dig=()=>{const s=Math.ceil(left()/1000),x=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');if($('dig').textContent!=x)$('dig').textContent=x;if(run&&s<=0){run=false;rest=0;$('go').textContent='begin';$('note').textContent='the time is over. look up. notice how you feel.'}};
+$('go').onclick=()=>{if(run){rest=left();run=false;$('go').textContent='go on';$('note').textContent='paused. the time is still yours.'}else{if(rest<=0)rest=TEN;end=now()+rest;run=true;$('go').textContent='pause';$('note').textContent='stay with what is here.'}};$('again').onclick=()=>{run=false;rest=TEN;$('go').textContent='begin';$('note').textContent='every ten seconds one small window fills with light.';dig()};setInterval(dig,250);
+
+/* ---- the track */
+$('play').onclick=()=>{if(self.claude){const l=document.createElement('a');l.href='https://innerinter.bandcamp.com/album/mental-filter';l.textContent='in this preview it opens on bandcamp';$('pl').replaceChildren(l);return}const f=document.createElement('iframe');f.title='mental filter on bandcamp';f.src='https://bandcamp.com/EmbeddedPlayer/album=112079782/size=large/bgcol=05040a/linkcol=ffb9d6/tracklist=false/artwork=none/transparent=true/';$('pl').replaceChildren(f)};
+
+/* ---- wishes go to her inbox; if that is not possible, the visitor's own mail app opens */
+$('f').onsubmit=async e=>{e.preventDefault();const w=$('wish').value.trim(),m=$('mail').value.trim();if(!w)return;$('fs').textContent='sending …';
+ try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'content-type':'application/json',accept:'application/json'},body:JSON.stringify({access_key:I.form,subject:'inner internet: a wish',from_name:'inner internet',message:w,...(m?{email:m}:{})})});if(!r.ok)throw 0;$('fs').textContent='it is with her. thank you.';$('f').reset()}
+ catch(x){$('fs').textContent='';const a=document.createElement('a');a.href='mailto:'+I.mail+'?subject='+encodeURIComponent('inner internet: a wish')+'&body='+encodeURIComponent(w);a.textContent='send it with your mail app';$('fs').append('it could not be sent from here. ',a)}};
+
+/* ---- the sound of the breath: her two tuning forks, 144 hz going in, 108 hz going out, in a long stone room */
+let A=null,on=false;$('snd').onclick=()=>{on=!on;$('snd').textContent=on?'sound off':'sound on';$('snd').setAttribute('aria-pressed',on);if(!A&&on){const C=new(window.AudioContext||window.webkitAudioContext)(),out=C.createGain();out.gain.value=0;const lim=C.createDynamicsCompressor();out.connect(lim);lim.connect(C.destination);
+  const sr=C.sampleRate,N=Math.floor(sr*4.6),ir=C.createBuffer(2,N,sr);for(let c=0;c<2;c++){const d=ir.getChannelData(c);let l=0;for(let i=0;i<N;i++){const x=i/N,a=.02+.35*Math.pow(1-x,2);l+=(Math.random()*2-1-l)*a;d[i]=l*Math.pow(1-x,3.2)*Math.min(1,i/(sr*.03))}}const rv=C.createConvolver();rv.buffer=ir;const wet=C.createGain();wet.gain.value=.9;rv.connect(wet);wet.connect(out);
+  const fork=f=>{const g=C.createGain();g.gain.value=0;for(const[m,a]of[[1,.5],[2.004,.16],[3.01,.06],[6.27,.018]]){const o=C.createOscillator(),q=C.createGain();o.frequency.value=f*m;q.gain.value=a;o.connect(q);q.connect(g);o.start()}g.connect(out);g.connect(rv);return g};
+  const nb=C.createBuffer(1,sr*3,sr),nd=nb.getChannelData(0);let l=0;for(let i=0;i<nd.length;i++){l=l*.985+(Math.random()*2-1)*.015;nd[i]=l*6}for(let i=0;i<2000;i++){const k=i/2000;nd[i]=nd[i]*k+nd[nd.length-2000+i]*(1-k)}const ns=C.createBufferSource();ns.buffer=nb;ns.loop=true;ns.loopEnd=(nd.length-2000)/sr;const bp=C.createBiquadFilter();bp.type='bandpass';bp.Q.value=.6;const ng=C.createGain();ng.gain.value=0;ns.connect(bp);bp.connect(ng);ng.connect(out);ng.connect(rv);ns.start();A={C,out,up:fork(144),dn:fork(108),bp,ng}}
+ if(A){A.C.resume();A.out.gain.setTargetAtTime(on?.42:0,A.C.currentTime,.6)}};
+document.addEventListener('visibilitychange',()=>{if(A)document.hidden?A.C.suspend():on&&A.C.resume()});
+
+/* ---- the nave, the roses and the names */
+const N=GOTHIC.nave($('n')),P=GOTHIC.plates($('c')),SG=[...document.querySelectorAll('.sg')].map(e=>({e,x:null}));
+if(P)document.fonts.load('100px jacquard').then(()=>{const make=i=>{if(i>=SG.length){window.__ready=1;return}const s=SG[i];s.x=P.name(GOTHIC.sigil(s.e.dataset.s,{seed:+s.e.dataset.seed,fill:s.e.classList.contains('wide')?.9:.84}));setTimeout(make,60,i+1)};setTimeout(make,200,0)});
+let walk=0,lt=0,fr=0;
+window.__draw=(T=performance.now())=>{const n=now(),t=(n/1000)%3600,b=breath(n),W=innerWidth,H=innerHeight,y=Math.max(0,scrollY),dt=Math.min(.1,(T-lt)/1000);lt=T;walk+=calm?0:dt*(.035+.075*(b.in?b.k:.25));
+ if(y<H)L.forEach(e=>{const k=+e.dataset.k,w=Math.sin(k*1.13+t*.45)*.07+Math.sin(k*.62-t*.27+1)*.05;e.style.transform=`scaleY(${(1.01+w+b.k*.07).toFixed(3)}) skewX(${(Math.sin(k*.8+t*.33)*2.4).toFixed(2)}deg)`});
+ const wide=W>=900,dim=y>H*.95,light=Math.max(.20,1-.80*Math.min(1,y/(H*.85)));fr++;if(N&&(!dim||fr%2||window.__at))N.draw(W,H,{t:calm?6:t,cam:(window.__cam??walk)+y*.0011,k:b.k,cy:wide?.45:.385,cx:wide?.64:.5,unit:wide?Math.min(W*.62,H):Math.min(W,H*.56),light,dim});
+ if(P){P.begin(W,H);const see=r=>r.bottom>-20&&r.top<H+20;for(let i=0;i<RO.length;i++){const q=RO[i],r=q.e.getBoundingClientRect();q.on+=((hot==i?1:0)-q.on)*.12;if(see(r))P.rose(r,{n:q.n,t:calm?4:t,k:b.k,on:q.on})}
+  const r=$('clock').getBoundingClientRect();if(see(r))P.rose(r,{clock:1,pr:1-left()/TEN,t,k:b.k,on:run?1:.3});
+  for(const s of SG){const r=s.e.getBoundingClientRect();if(s.x&&see(r))P.sigil(r,s.x,{t:calm?1:t,k:b.k,glitch:calm?0:1,op:s.e.classList.contains('wide')?.92:1})}}
+ const w=b.in?'breathe in':'breathe out';if($('bw').textContent!=w)$('bw').textContent=w;$('bw').style.opacity=(.6+.4*b.k).toFixed(2);
+ if(A&&on){const c0=A.C.currentTime;A.up.gain.setTargetAtTime(b.in?.12+.5*b.k:.10*b.k,c0,.25);A.dn.gain.setTargetAtTime(b.in?.10:.12+.5*Math.sin(Math.PI*Math.min(1,(b.p-IN)/(1-IN)*1.15)),c0,.25);A.bp.frequency.setTargetAtTime(b.in?380+900*b.k:300+420*b.k,c0,.2);A.ng.gain.setTargetAtTime(.10*b.k,c0,.2)}};
+let q=0;const loop=n=>{requestAnimationFrame(loop);if(document.hidden||window.__hold||(calm&&n-q<250))return;q=n;__draw(n)};requestAnimationFrame(loop);
+}
+</script></body></html>
